@@ -6,6 +6,8 @@
 @theme {
   --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  /* mono hanya untuk ornamen kode; font sistem, tanpa unduhan tambahan */
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -57,6 +59,8 @@
   --color-ink-muted: var(--ink-muted);
   --color-accent-ink: var(--accent-ink);
   --color-photo: var(--photo);
+  --color-photo-code: var(--photo-code);
+  --color-photo-code-key: var(--photo-code-key);
   --color-band: var(--band);
   --color-band-ink: var(--band-ink);
   --color-band-muted: var(--band-muted);
@@ -98,20 +102,23 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* putih + navy tinta, satu aksen oranye bata (warna setelan di foto, dibuat hangat) */
+  /* putih + navy tinta (warna jas di foto), satu aksen biru; panel foto biru muda */
   --page: #ffffff;
-  --page-alt: #f5f3ee;
-  --line: #e4e1d9;
-  --line-strong: #878275;
+  --page-alt: #f3f6fa;
+  --line: #e2e7ee;
+  --line-strong: #77828f;
   --ink: #0f1b2d;
   --ink-soft: #3b4657;
   --ink-muted: #5c6573;
-  --accent-ink: #b4410e;
-  --photo: #eeebe4;
+  --accent-ink: #1f5fc4;
+  --photo: #dce9f8;
+  /* teks kode dekoratif (aria-hidden), sengaja samar agar wajah tetap fokus */
+  --photo-code: rgb(15 27 45 / 32%);
+  --photo-code-key: rgb(31 95 196 / 62%);
   --band: #0f1b2d;
-  --band-ink: #f5f3ee;
+  --band-ink: #f3f6fa;
   --band-muted: #aab3c0;
-  --band-accent: #f2a06e;
+  --band-accent: #8fbbf5;
   --band-line: rgb(255 255 255 / 14%);
 }
 
@@ -123,12 +130,14 @@
   --ink: #eef0f3;
   --ink-soft: #c5cbd3;
   --ink-muted: #97a1ae;
-  --accent-ink: #f0935c;
-  --photo: #1c2838;
+  --accent-ink: #7db0f5;
+  --photo: #24466f;
+  --photo-code: rgb(238 240 243 / 30%);
+  --photo-code-key: rgb(143 187 245 / 65%);
   --band: #17222f;
   --band-ink: #eef0f3;
   --band-muted: #aab3c0;
-  --band-accent: #f2a06e;
+  --band-accent: #8fbbf5;
   --band-line: rgb(255 255 255 / 10%);
 
   --background: oklch(0.145 0 0);
@@ -201,7 +210,7 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-  /* di blok navy, cincin fokus pakai oranye terang supaya tetap kontras */
+  /* di blok navy, cincin fokus pakai biru terang supaya tetap kontras */
   .bg-band :focus-visible {
     outline-color: var(--band-accent);
   }

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import CodeOrnament from '@/components/CodeOrnament';
 import CvDialog from '@/components/CvDialog';
 import Navbar from '@/components/Navbar';
 import { useContent } from '@/i18n';
@@ -60,6 +61,7 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="relative mx-auto aspect-[4/5] w-full max-w-[20rem] overflow-hidden rounded-2xl bg-photo md:max-w-none"
         >
+          <CodeOrnament />
           <img
             src="/assets/images/dimas.png"
             alt={t.hero.photoAlt}
