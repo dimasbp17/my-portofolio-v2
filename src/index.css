@@ -1,10 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Public Sans: sans netral yang lahir dari desain UI layanan pemerintah, cocok dengan isi kerja Dimas.
+   Source Serif 4: suara editorial untuk judul, membuat halaman terbaca seperti dokumen CV. */
 @theme {
-  --font-inter: 'Inter', 'sans-serif';
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -49,17 +50,18 @@
   /* token portofolio, nilainya beda di tema terang & gelap */
   --color-page: var(--page);
   --color-page-alt: var(--page-alt);
-  --color-surface: var(--surface);
   --color-line: var(--line);
-  --color-chip: var(--chip);
+  --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-muted: var(--ink-muted);
-  --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
-  --color-nav: var(--nav);
-  --color-nav-line: var(--nav-line);
-  --color-glow: var(--glow);
+  --color-accent-ink: var(--accent-ink);
+  --color-photo: var(--photo);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-muted: var(--band-muted);
+  --color-band-accent: var(--band-accent);
+  --color-band-line: var(--band-line);
 }
 
 :root {
@@ -96,35 +98,38 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  --page: #f8fafc;
-  --page-alt: #eef2f7;
-  --surface: #ffffff;
-  --line: #e2e8f0;
-  --chip: #f1f5f9;
-  --ink: #0f172a;
-  --ink-soft: #334155;
-  --ink-muted: #64748b;
-  --brand: #2563eb;
-  --brand-soft: rgb(59 130 246 / 12%);
-  --nav: rgb(255 255 255 / 70%);
-  --nav-line: #e2e8f0;
-  --glow: rgb(96 165 250 / 35%);
+  /* putih + navy tinta, satu aksen oranye bata (warna setelan di foto, dibuat hangat) */
+  --page: #ffffff;
+  --page-alt: #f5f3ee;
+  --line: #e4e1d9;
+  --line-strong: #878275;
+  --ink: #0f1b2d;
+  --ink-soft: #3b4657;
+  --ink-muted: #5c6573;
+  --accent-ink: #b4410e;
+  --photo: #eeebe4;
+  --band: #0f1b2d;
+  --band-ink: #f5f3ee;
+  --band-muted: #aab3c0;
+  --band-accent: #f2a06e;
+  --band-line: rgb(255 255 255 / 14%);
 }
 
 .dark {
-  --page: #020617;
-  --page-alt: #0b1120;
-  --surface: rgb(255 255 255 / 5%);
-  --line: rgb(255 255 255 / 10%);
-  --chip: rgb(255 255 255 / 10%);
-  --ink: #ffffff;
-  --ink-soft: rgb(255 255 255 / 80%);
-  --ink-muted: rgb(255 255 255 / 60%);
-  --brand: #60a5fa;
-  --brand-soft: rgb(59 130 246 / 15%);
-  --nav: rgb(255 255 255 / 15%);
-  --nav-line: rgb(255 255 255 / 20%);
-  --glow: rgb(255 255 255 / 20%);
+  --page: #0c131d;
+  --page-alt: #121b27;
+  --line: #233041;
+  --line-strong: #617289;
+  --ink: #eef0f3;
+  --ink-soft: #c5cbd3;
+  --ink-muted: #97a1ae;
+  --accent-ink: #f0935c;
+  --photo: #1c2838;
+  --band: #17222f;
+  --band-ink: #eef0f3;
+  --band-muted: #aab3c0;
+  --band-accent: #f2a06e;
+  --band-line: rgb(255 255 255 / 10%);
 
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -161,15 +166,47 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     color-scheme: light;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
   html.dark {
     color-scheme: dark;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   body {
-    @apply bg-page text-ink transition-colors duration-300;
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  /* semua kontrol aktif menunjukkan bisa diklik (preflight Tailwind mereset button ke default) */
+  a[href],
+  button:not(:disabled),
+  [role='tab'],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* di blok navy, cincin fokus pakai oranye terang supaya tetap kontras */
+  .bg-band :focus-visible {
+    outline-color: var(--band-accent);
+  }
+  ::selection {
+    background: var(--accent-ink);
+    color: var(--page);
   }
 }

@@ -1,50 +1,29 @@
-import { motion } from 'framer-motion';
-import { Gauge, MonitorSmartphone, Users } from 'lucide-react';
-import SectionHeading from '@/components/SectionHeading';
+import Section from '@/components/Section';
 import { useContent } from '@/i18n';
-import { container } from '@/lib/layout';
-import { fadeUp, hoverLift, revealOnScroll, stagger } from '@/lib/motion';
-
-const icons = [MonitorSmartphone, Gauge, Users];
 
 const AboutMe = () => {
   const { t } = useContent();
+  const [lead, ...rest] = t.about.paragraphs;
 
   return (
-    <motion.div
-      {...revealOnScroll}
-      variants={stagger()}
-      className={`${container} text-ink`}
-    >
-      <SectionHeading title={t.about.title} subtitle={t.about.subtitle} />
-      <div className="space-y-4 text-ink-soft leading-relaxed text-justify">
-        {t.about.paragraphs.map((p, idx) => (
-          <motion.p key={idx} variants={fadeUp}>
+    <Section id="tentang" index={1} title={t.about.title}>
+      <div className="max-w-[42rem] space-y-5 leading-relaxed text-ink-soft">
+        <p className="text-xl leading-relaxed text-ink md:text-2xl md:leading-snug">{lead}</p>
+        {rest.map((p, idx) => (
+          <p key={idx} className="text-lg">
             {p}
-          </motion.p>
+          </p>
         ))}
       </div>
-      <motion.div
-        variants={stagger(0, 0.1)}
-        className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12"
-      >
-        {t.about.highlights.map((item, idx) => {
-          const Icon = icons[idx % icons.length];
-          return (
-            <motion.div
-              key={idx}
-              variants={fadeUp}
-              {...hoverLift}
-              className="bg-surface border border-line rounded-xl shadow-sm dark:shadow-none p-6 hover:border-blue-400/50 transition-colors duration-200"
-            >
-              <Icon className="text-brand mb-3" />
-              <h3 className="font-semibold text-lg">{item.title}</h3>
-              <p className="text-ink-muted text-sm mt-1">{item.desc}</p>
-            </motion.div>
-          );
-        })}
-      </motion.div>
-    </motion.div>
+      <dl className="mt-12 grid gap-6 border-t border-line pt-6 sm:grid-cols-3 sm:gap-8">
+        {t.about.highlights.map((item) => (
+          <div key={item.title}>
+            <dt className="font-semibold text-ink">{item.title}</dt>
+            <dd className="mt-1 text-[15px] leading-relaxed text-ink-muted">{item.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
   );
 };
 

@@ -37,8 +37,8 @@ i18n.on('languageChanged', (lng) => {
 export const useContent = () => {
   const { i18n } = useTranslation();
   const lang: Lang = i18n.language === 'en' ? 'en' : 'id';
-  const toggleLang = () => i18n.changeLanguage(lang === 'id' ? 'en' : 'id');
-  return { t: content[lang], lang, toggleLang };
+  const setLang = (next: Lang) => i18n.changeLanguage(next);
+  return { t: content[lang], lang, setLang };
 };
 
 export default i18n;

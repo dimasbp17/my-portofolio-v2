@@ -1,2 +1,2 @@
-// lebar konten yang sama untuk semua section (termasuk hero)
-export const container = 'w-full max-w-5xl mx-auto px-6';
+// lebar konten yang sama untuk semua section (termasuk hero dan header)
+export const container = 'w-full max-w-6xl mx-auto px-5 sm:px-8';
