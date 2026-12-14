@@ -205,6 +205,10 @@
   .bg-band :focus-visible {
     outline-color: var(--band-accent);
   }
+  /* halaman di belakang dialog tidak ikut tergulir */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   ::selection {
     background: var(--accent-ink);
     color: var(--page);

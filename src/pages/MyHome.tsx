@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
+import CvDialog from '@/components/CvDialog';
 import Navbar from '@/components/Navbar';
-import { contactLinks } from '@/data/content';
 import { useContent } from '@/i18n';
 import { container } from '@/lib/layout';
 import { fadeUp, stagger } from '@/lib/motion';
@@ -42,12 +42,7 @@ const Hero = () => {
             >
               {t.hero.ctaProjects}
             </a>
-            <a
-              href={`mailto:${contactLinks.email}`}
-              className="inline-flex h-12 items-center rounded-lg border border-line-strong px-5 font-medium text-ink transition-colors duration-150 hover:border-ink hover:bg-page-alt active:translate-y-px"
-            >
-              {t.hero.ctaEmail}
-            </a>
+            <CvDialog className="inline-flex h-12 items-center rounded-lg border border-line-strong px-5 font-medium text-ink transition-colors duration-150 hover:border-ink hover:bg-page-alt active:translate-y-px" />
           </motion.div>
           <motion.div variants={fadeUp} className="mt-12 border-t border-line pt-6">
             <p className="text-sm text-ink-muted">{t.hero.agenciesLabel}</p>

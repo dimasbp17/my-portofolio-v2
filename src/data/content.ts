@@ -15,7 +15,14 @@ type Content = {
     role: string;
     summary: string;
     ctaProjects: string;
-    ctaEmail: string;
+    cv: {
+      open: string;
+      title: string;
+      close: string;
+      download: string;
+      newTab: string;
+      noViewer: string;
+    };
     agenciesLabel: string;
     agencies: string[];
     photoAlt: string;
@@ -191,7 +198,14 @@ export const content: Record<Lang, Content> = {
       summary:
         'Saya membangun antarmuka web dengan React dan TypeScript, sebagian besar untuk sistem informasi instansi pemerintah: peta peringatan dini bencana, layanan perizinan, sampai penomoran siaran televisi digital.',
       ctaProjects: 'Lihat proyek saya',
-      ctaEmail: 'Kirim email',
+      cv: {
+        open: 'Lihat CV',
+        title: 'CV Dimas Bagus Prasetyo',
+        close: 'Tutup',
+        download: 'Unduh PDF',
+        newTab: 'Buka di tab baru',
+        noViewer: 'Browser ini tidak bisa menampilkan PDF di halaman. Buka di tab baru atau unduh file-nya.',
+      },
       agenciesLabel: 'Instansi yang sistemnya pernah saya kerjakan',
       agencies: ['BPBD Kabupaten Demak', 'Komdigi', 'Kemnaker', 'Dishub Halmahera Timur'],
       photoAlt: 'Foto Dimas Bagus Prasetyo mengenakan jas hitam',
@@ -358,7 +372,14 @@ export const content: Record<Lang, Content> = {
       summary:
         'I build web interfaces with React and TypeScript, mostly for Indonesian government information systems: disaster early-warning maps, licensing services, and digital TV channel numbering.',
       ctaProjects: 'See my projects',
-      ctaEmail: 'Email me',
+      cv: {
+        open: 'View CV',
+        title: 'CV of Dimas Bagus Prasetyo',
+        close: 'Close',
+        download: 'Download PDF',
+        newTab: 'Open in new tab',
+        noViewer: "This browser can't show the PDF inside the page. Open it in a new tab or download the file.",
+      },
       agenciesLabel: "Agencies whose systems I've worked on",
       agencies: ['BPBD Demak Regency', 'Komdigi', 'Kemnaker', 'Dishub East Halmahera'],
       photoAlt: 'Photo of Dimas Bagus Prasetyo wearing a black suit',
