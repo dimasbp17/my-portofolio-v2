@@ -105,8 +105,15 @@ export const projects = [
     category: 'personal',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Motion'],
     image: '/assets/images/projects/tahu-kocek.png',
-    demo: 'https://tahukocekmerona.vercel.app/',
+    demo: 'https://tahukocekmerona.dimasbp.my.id/',
     code: 'https://github.com/dimasbp17/tahu-kocek-merona',
+  },
+  {
+    id: 'laci',
+    category: 'personal',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Zod', 'Google Drive API', 'PWA'],
+    image: '/assets/images/projects/laci.png',
+    demo: 'https://laci.dimasbp.my.id/',
   },
   {
     id: 'tunas',
@@ -312,6 +319,10 @@ export const content: Record<Lang, Content> = {
           title: 'Tahu Kocek Merona',
           desc: 'Landing page UMKM tahu kocek dengan cerita brand, katalog menu per level pedas, serta tautan pemesanan ke GoFood, GrabFood, ShopeeFood, dan WhatsApp.',
         },
+        laci: {
+          title: 'Laci',
+          desc: 'PWA arsip video affiliate Shopee yang filenya tetap di Google Drive pengguna: satu folder Drive per konten, pencatatan link produk dengan deteksi produk yang sudah dipakai di video lain, pencarian link, catatan posting per akun, template caption, serta heatmap dan streak posting.',
+        },
         tunas: {
           title: 'Tunas',
           desc: 'PWA pencatat tumbuh kembang anak dan kesehatan keluarga: grafik pertumbuhan standar WHO, KBM Buku KIA 2024, jadwal imunisasi IDAI, vitamin A & obat cacing, serta BMI orang tua.',
@@ -485,6 +496,10 @@ export const content: Record<Lang, Content> = {
         'tahu-kocek': {
           title: 'Tahu Kocek Merona',
           desc: 'Landing page for a local tofu snack business, featuring the brand story, a menu by spice level, and ordering links to GoFood, GrabFood, ShopeeFood, and WhatsApp.',
+        },
+        laci: {
+          title: 'Laci',
+          desc: "A PWA for archiving Shopee affiliate videos while the files stay in the user's own Google Drive: one Drive folder per piece of content, product link tracking that flags products already used in other videos, link search, per-account posting logs, caption templates, and a posting heatmap with streaks.",
         },
         tunas: {
           title: 'Tunas',
